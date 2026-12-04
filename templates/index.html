@@ -16,6 +16,46 @@
         </button>
         <div id="optionsPanel">
             <button class="tool-button active" data-tool="select" aria-pressed="true">Select</button>
+            <div class="mobile-history-row" role="group" aria-label="History and eraser">
+                <button type="button" id="undoBtnMobile" class="history-circle" aria-label="Undo" title="Undo">
+                    <svg class="tool-icon history-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 7 4 12l5 5" />
+                        <path d="M5 12h9a6 6 0 0 1 6 6" />
+                    </svg>
+                </button>
+                <button type="button" id="eraserBtn" class="tool-button eraser-tool" aria-pressed="false"
+                    aria-haspopup="dialog" aria-controls="eraserMenu" aria-expanded="false"
+                    aria-label="Eraser" title="Eraser">
+                    <svg class="tool-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="m4 16 8-8 4 4-8 8H4v-4Z" />
+                        <path d="m12 8 3-3 4 4-3 3" />
+                    </svg>
+                    <span class="eraser-label">Eraser</span>
+                </button>
+                <button type="button" id="redoBtnMobile" class="history-circle" aria-label="Redo" title="Redo">
+                    <svg class="tool-icon history-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15 7 5 5-5 5" />
+                        <path d="M19 12h-9a6 6 0 0 0-6 6" />
+                    </svg>
+                </button>
+            </div>
+            <div id="eraserMenu" class="eraser-menu" role="dialog" aria-label="Eraser settings" hidden>
+                <div class="eraser-size-row">
+                    <label for="eraserSize">Size</label>
+                    <input type="range" id="eraserSize" min="4" max="80" step="2" value="24">
+                    <output id="eraserSizeValue" for="eraserSize">24 px</output>
+                </div>
+                <label class="eraser-object-option">
+                    <input type="checkbox" id="objectEraser">
+                    <span>object eraser</span>
+                </label>
+            </div>
             <div class="tool-grid" role="group" aria-label="Drawing tools">
                 <button class="tool-button" data-tool="freehand" aria-pressed="false">Draw</button>
                 <button class="tool-button" data-tool="rectangle" aria-pressed="false">Rectangle</button>
@@ -94,23 +134,79 @@
                     aria-expanded="false" aria-controls="colorPopover" aria-label="Brush color and opacity">
                     <span id="colorSwatchPreviewMobile" aria-hidden="true"></span>
                 </button>
-                <button type="button" id="themesBtn" class="tool-button placeholder" aria-label="Themes (coming soon)"
-                    disabled>Themes</button>
-                <button type="button" id="placeholderRight" class="tool-button placeholder"
-                    aria-label="Reserved for a future tool" disabled>Import</button>
+                <button type="button" id="themesBtn" class="tool-button" aria-haspopup="dialog"
+                    aria-controls="themesMenu" aria-expanded="false" aria-label="Canvas themes">Themes</button>
+                <button type="button" id="placeholderRight" class="tool-button"
+                    aria-label="Import an image or SVG">Import</button>
+            </div>
+            <div id="themesMenu" class="themes-menu" role="dialog" aria-label="Canvas theme" hidden>
+                <p class="themes-menu-title">Canvas theme</p>
+                <div class="theme-list" role="radiogroup" aria-label="Canvas theme">
+                    <button type="button" class="theme-option" data-theme="whiteboard" role="radio"
+                        aria-checked="true">
+                        <span class="theme-preview" data-theme-preview="whiteboard" aria-hidden="true"></span>
+                        <span class="theme-label">Whiteboard</span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme="blackboard" role="radio"
+                        aria-checked="false">
+                        <span class="theme-preview" data-theme-preview="blackboard" aria-hidden="true"></span>
+                        <span class="theme-label">Blackboard</span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme="woodboard" role="radio"
+                        aria-checked="false">
+                        <span class="theme-preview" data-theme-preview="woodboard" aria-hidden="true"></span>
+                        <span class="theme-label">Wood</span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme="grass" role="radio"
+                        aria-checked="false">
+                        <span class="theme-preview" data-theme-preview="grass" aria-hidden="true"></span>
+                        <span class="theme-label">Grass Mat</span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme="cutting-mat" role="radio"
+                        aria-checked="false">
+                        <span class="theme-preview" data-theme-preview="cutting-mat" aria-hidden="true"></span>
+                        <span class="theme-label">Self-Healing Mat</span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme="brick" role="radio"
+                        aria-checked="false">
+                        <span class="theme-preview" data-theme-preview="brick" aria-hidden="true"></span>
+                        <span class="theme-label">Brick</span>
+                    </button>
+                </div>
             </div>
         </div>
         <div id="desktopExtra" aria-label="Additional tools">
-            <button type="button" id="themesBtnDesktop" class="tool-button placeholder"
-                aria-label="Themes (coming soon)" disabled>Themes</button>
-            <button type="button" id="importBtnDesktop" class="tool-button placeholder"
-                aria-label="Import (coming soon)" disabled>Import</button>
+            <button type="button" id="themesBtnDesktop" class="tool-button" aria-haspopup="dialog"
+                aria-controls="themesMenu" aria-expanded="false" aria-label="Canvas themes">Themes</button>
+            <button type="button" id="importBtnDesktop" class="tool-button"
+                aria-label="Import an image or SVG">Import</button>
+        </div>
+        <div id="historyControlsDesktop" class="history-controls" role="group" aria-label="History">
+            <button type="button" id="undoBtnDesktop" class="history-button" aria-label="Undo" title="Undo">
+                <svg class="tool-icon history-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 7 4 12l5 5" />
+                    <path d="M5 12h9a6 6 0 0 1 6 6" />
+                </svg>
+            </button>
+            <button type="button" id="redoBtnDesktop" class="history-button" aria-label="Redo" title="Redo">
+                <svg class="tool-icon history-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 7 5 5-5 5" />
+                    <path d="M19 12h-9a6 6 0 0 0-6 6" />
+                </svg>
+            </button>
         </div>
         <button type="button" id="clearBtn">Clear</button>
         <button id="saveBtn">Save to Host</button>
     </div>
 
+    <input type="file" id="importInput" accept="image/*,.svg" multiple hidden>
+
     <div id="drawerScrim" aria-hidden="true"></div>
+    <div id="eraserCursor" aria-hidden="true" hidden></div>
 
     <div id="exportModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle"
         hidden>
@@ -126,6 +222,24 @@
                         checked><span>PNG</span></label>
                 <label class="format-option"><input type="checkbox" name="exportFormat"
                         value="webp"><span>WEBP</span></label>
+            </div>
+            <div class="export-option-list">
+                <label class="format-option export-option">
+                    <input type="checkbox" id="exportGrid" checked>
+                    <span class="export-option-text">
+                        <span class="export-option-title">Export with grid</span>
+                        <span class="export-option-hint">Adds the faint coordinate grid, ruler numbers, and origin
+                            axes to PNG, WEBP, and SVG files.</span>
+                    </span>
+                </label>
+                <label class="format-option export-option">
+                    <input type="checkbox" id="exportTheme" checked>
+                    <span class="export-option-text">
+                        <span class="export-option-title">Export with the theme</span>
+                        <span class="export-option-hint">Uses the selected canvas theme as the background in PNG, WEBP,
+                            and SVG files, and records it in JSON.</span>
+                    </span>
+                </label>
             </div>
             <div class="modal-actions">
                 <button type="button" id="exportCancel">Cancel</button>

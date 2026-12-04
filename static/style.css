@@ -68,6 +68,67 @@ body {
     gap: 8px;
 }
 
+#historyControlsDesktop {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.history-button,
+.history-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.history-button {
+    width: 42px;
+    min-width: 42px;
+    height: 38px;
+}
+
+.history-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.history-button:disabled,
+.history-circle:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+#controls .history-button:disabled:hover,
+#controls .history-circle:disabled:hover,
+#optionsPanel .history-circle:disabled:hover {
+    border-color: #3c3c3c;
+    background: transparent;
+    transform: none;
+}
+
+.mobile-history-row,
+#eraserMenu {
+    display: none;
+}
+
+#eraserCursor {
+    position: fixed;
+    z-index: 4;
+    border: 1.5px solid rgb(197 138 0 / 95%);
+    border-radius: 50%;
+    background: rgb(197 138 0 / 8%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 65%);
+}
+
+#eraserCursor[hidden] {
+    display: none;
+}
+
 #optionsPanel {
     display: contents;
 }
@@ -224,6 +285,79 @@ button:hover {
     display: none;
 }
 
+#themesMenu {
+    position: fixed;
+    z-index: 6;
+    width: 318px;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: #1c1c1c;
+    color: var(--text-main);
+    box-shadow: 0 14px 40px rgb(0 0 0 / 40%);
+}
+
+#themesMenu[hidden] {
+    display: none;
+}
+
+.themes-menu-title {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.theme-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.theme-option {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-height: 0;
+    padding: 6px;
+    border: 1px solid #3c3c3c;
+    border-radius: 9px;
+    background: #141414;
+    color: var(--text-main);
+    text-align: left;
+}
+
+.theme-option:hover {
+    border-color: #555555;
+    background: #202020;
+    transform: none;
+}
+
+.theme-option[aria-checked="true"] {
+    border-color: var(--Boron-accent);
+    background: rgb(197 138 0 / 12%);
+    box-shadow: inset 0 0 0 1px rgb(197 138 0 / 16%);
+}
+
+.theme-preview {
+    display: block;
+    width: 100%;
+    height: 58px;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 6px;
+    background-color: #ffffff;
+    background-position: center;
+    background-size: cover;
+}
+
+.theme-label {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
 #iroMount {
     display: flex;
     justify-content: center;
@@ -306,7 +440,6 @@ button:hover {
 }
 
 #clearBtn {
-    margin-left: auto;
     color: #f0a39b;
 }
 
@@ -404,6 +537,41 @@ button:focus-visible,
 .format-option:has(input:checked) {
     border-color: var(--Boron-accent);
     background: rgb(197 138 0 / 14%);
+}
+
+.export-option-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.export-option {
+    width: 100%;
+    align-items: flex-start;
+    padding: 10px 12px;
+}
+
+.export-option input {
+    margin-top: 2px;
+}
+
+.export-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.export-option-title {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.export-option-hint {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.35;
 }
 
 .modal-actions {
@@ -504,6 +672,22 @@ button:focus-visible,
         width: min(320px, 88vw);
     }
 
+    /* The theme picker sits inline inside the drawer on mobile. */
+    #themesMenu {
+        position: static;
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .theme-list {
+        gap: 6px;
+    }
+
+    .theme-preview {
+        height: 46px;
+    }
+
     #optionsPanel button:hover {
         border-color: #555555;
         background: #333333;
@@ -526,6 +710,97 @@ button:focus-visible,
     #optionsPanel .tool-button.active {
         border-color: var(--Boron-accent);
         background: rgb(197 138 0 / 18%);
+    }
+
+    /* Undo / eraser / redo row: 30% - 40% - 30% */
+    .mobile-history-row {
+        display: grid;
+        grid-template-columns: 3fr 4fr 3fr;
+        gap: 6px;
+        align-items: center;
+        width: 100%;
+    }
+
+    .history-circle {
+        justify-self: center;
+        width: 46px;
+        min-width: 46px;
+        height: 46px;
+        min-height: 46px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .history-circle .tool-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .eraser-tool {
+        display: flex;
+        width: 100%;
+        height: 46px;
+        min-height: 46px;
+        padding: 0 8px;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .eraser-label {
+        font-size: 12px;
+    }
+
+    #eraserMenu {
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #3c3c3c;
+        border-radius: 10px;
+        background: #1c1c1c;
+    }
+
+    #eraserMenu[hidden] {
+        display: none;
+    }
+
+    .eraser-size-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .eraser-size-row label {
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+    #eraserSize {
+        flex: 1 1 auto;
+        min-width: 0;
+        accent-color: var(--Boron-accent);
+    }
+
+    #eraserSizeValue {
+        min-width: 44px;
+        color: var(--text-main);
+        font-size: 12px;
+        text-align: right;
+    }
+
+    .eraser-object-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        color: var(--text-main);
+        font-size: 13px;
+    }
+
+    .eraser-object-option input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--Boron-accent);
     }
 
     #optionsPanel>button,
@@ -679,7 +954,8 @@ button:focus-visible,
     }
 
     /* Themes + Import live inside the drawer on mobile */
-    #desktopExtra {
+    #desktopExtra,
+    #historyControlsDesktop {
         display: none;
     }
 
