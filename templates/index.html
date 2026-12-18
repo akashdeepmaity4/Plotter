@@ -15,7 +15,15 @@
             <span></span><span></span><span></span>
         </button>
         <div id="optionsPanel">
-            <button class="tool-button active" data-tool="select" aria-pressed="true">Select</button>
+            <button class="tool-button active" data-tool="select" aria-pressed="true" aria-label="Select"
+                data-tooltip="Select">
+                <svg class="tool-icon tool-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M4 4l7.07 16.97 2.51-7.39 7.39-2.51L4 4Z" />
+                </svg>
+                <span class="tool-label">Select</span>
+            </button>
             <div class="mobile-history-row" role="group" aria-label="History and eraser">
                 <button type="button" id="undoBtnMobile" class="history-circle" aria-label="Undo" title="Undo">
                     <svg class="tool-icon history-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -57,16 +65,65 @@
                 </label>
             </div>
             <div class="tool-grid" role="group" aria-label="Drawing tools">
-                <button class="tool-button" data-tool="freehand" aria-pressed="false">Draw</button>
-                <button class="tool-button" data-tool="rectangle" aria-pressed="false">Rectangle</button>
-                <button class="tool-button" data-tool="ellipse" aria-pressed="false">Ellipse</button>
-                <button class="tool-button" data-tool="line" aria-pressed="false">Line</button>
+                <button class="tool-button" data-tool="freehand" aria-pressed="false" aria-label="Draw"
+                    data-tooltip="Draw">
+                    <svg class="tool-icon tool-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 17l9.5-9.5 3 3L7 20H4v-3Z" />
+                        <path d="m14.5 6.5 1.8-1.8a1.7 1.7 0 0 1 2.4 2.4L16.9 9" />
+                    </svg>
+                    <span class="tool-label">Draw</span>
+                </button>
+                <button class="tool-button" data-tool="rectangle" aria-pressed="false" aria-label="Rectangle"
+                    data-tooltip="Rectangle">
+                    <svg class="tool-icon tool-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="6" width="16" height="12" rx="2" />
+                    </svg>
+                    <span class="tool-label">Rectangle</span>
+                </button>
+                <button class="tool-button" data-tool="ellipse" aria-pressed="false" aria-label="Ellipse"
+                    data-tooltip="Ellipse">
+                    <svg class="tool-icon tool-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <ellipse cx="12" cy="12" rx="8" ry="6" />
+                    </svg>
+                    <span class="tool-label">Ellipse</span>
+                </button>
+                <button class="tool-button" data-tool="line" aria-pressed="false" aria-label="Line"
+                    data-tooltip="Line">
+                    <svg class="tool-icon tool-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 19 19 5" />
+                    </svg>
+                    <span class="tool-label">Line</span>
+                </button>
                 <button class="tool-button" data-tool="connector" aria-pressed="false"
-                    aria-label="Arrow connector">Arrow</button>
-                <button class="tool-button" data-tool="text" aria-pressed="false">Text</button>
+                    aria-label="Arrow connector" data-tooltip="Arrow">
+                    <svg class="tool-icon tool-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 19 19 5" />
+                        <path d="M13 5h6v6" />
+                    </svg>
+                    <span class="tool-label">Arrow</span>
+                </button>
+                <button class="tool-button" data-tool="text" aria-pressed="false" aria-label="Text"
+                    data-tooltip="Text">
+                    <svg class="tool-icon tool-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 6h14M12 6v13M9 19h6" />
+                    </svg>
+                    <span class="tool-label">Text</span>
+                </button>
             </div>
             <button class="tool-button" data-tool="fill" aria-pressed="false"
-                aria-label="Fill shapes with the selected color" id="fillTool">
+                aria-label="Fill shapes with the selected color" data-tooltip="Fill" id="fillTool">
                 <svg class="tool-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22"
                     fill="none" aria-hidden="true">
                     <defs>
@@ -88,7 +145,7 @@
                 </svg>
             </button>
             <button type="button" id="colorTrigger" aria-haspopup="dialog" aria-expanded="false"
-                aria-controls="colorPopover" aria-label="Brush color and opacity">
+                aria-controls="colorPopover" aria-label="Brush color and opacity" data-tooltip="Brush color">
                 <span id="colorSwatchPreview" aria-hidden="true"></span>
             </button>
             <div id="colorPopover" role="dialog" aria-label="Color picker" hidden>
@@ -177,12 +234,27 @@
         </div>
         <div id="desktopExtra" aria-label="Additional tools">
             <button type="button" id="themesBtnDesktop" class="tool-button" aria-haspopup="dialog"
-                aria-controls="themesMenu" aria-expanded="false" aria-label="Canvas themes">Themes</button>
+                aria-controls="themesMenu" aria-expanded="false" aria-label="Canvas themes" data-tooltip="Themes">
+                <svg class="tool-icon tool-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="8" />
+                    <path d="M12 4v16M4 12h16" />
+                </svg>
+                <span class="tool-label">Themes</span>
+            </button>
             <button type="button" id="importBtnDesktop" class="tool-button"
-                aria-label="Import an image or SVG">Import</button>
+                aria-label="Import an image or SVG" data-tooltip="Import">
+                <svg class="tool-icon tool-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M12 15V4M7 9l5-5 5 5M4 15v4h16v-4" />
+                </svg>
+                <span class="tool-label">Import</span>
+            </button>
         </div>
         <div id="historyControlsDesktop" class="history-controls" role="group" aria-label="History">
-            <button type="button" id="undoBtnDesktop" class="history-button" aria-label="Undo" title="Undo">
+            <button type="button" id="undoBtnDesktop" class="history-button" aria-label="Undo" data-tooltip="Undo">
                 <svg class="tool-icon history-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">
@@ -190,7 +262,7 @@
                     <path d="M5 12h9a6 6 0 0 1 6 6" />
                 </svg>
             </button>
-            <button type="button" id="redoBtnDesktop" class="history-button" aria-label="Redo" title="Redo">
+            <button type="button" id="redoBtnDesktop" class="history-button" aria-label="Redo" data-tooltip="Redo">
                 <svg class="tool-icon history-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">

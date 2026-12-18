@@ -49,7 +49,7 @@ body {
     width: 100%;
     height: var(--toolbar-height);
     padding: 0 16px;
-    overflow-x: auto;
+    overflow: visible;
     white-space: nowrap;
     border-bottom: 1px solid var(--border-color);
     background: #171717;
@@ -173,6 +173,11 @@ button:hover {
     display: block;
     width: 20px;
     height: 20px;
+}
+
+/* desktop-only glyphs; the matching text label is used in the mobile drawer */
+.tool-glyph {
+    display: none;
 }
 
 /* icon-only toolbar button: keep it square-ish instead of collapsing */
@@ -601,6 +606,62 @@ button:focus-visible,
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+}
+
+@media (min-width: 1025px) {
+
+    /* Desktop tools are icon-only; the original label appears on hover/focus. */
+    #controls .tool-button[data-tooltip],
+    #controls #colorTrigger[data-tooltip],
+    #controls .history-button[data-tooltip] {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        min-width: 42px;
+        padding: 0;
+    }
+
+    #controls [data-tooltip] .tool-label {
+        display: none;
+    }
+
+    #controls .tool-glyph {
+        display: block;
+    }
+
+    #controls [data-tooltip]::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        z-index: 20;
+        top: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 6px 9px;
+        border: 1px solid var(--border-color);
+        border-radius: 7px;
+        background: #1c1c1c;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.2;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.12s ease, visibility 0.12s ease;
+    }
+
+    #controls [data-tooltip]:hover::after,
+    #controls [data-tooltip]:focus-visible::after {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    #controls [data-tooltip][aria-expanded="true"]::after {
+        display: none;
+    }
 }
 
 @media (max-width: 1024px) {
