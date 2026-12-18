@@ -1,60 +1,89 @@
-# DIAGRAM PLOTTER FOR NOTES
+<div align="center">
 
-### This program can help you draw diagrams on you laptop during meetings, classes, or just for fun! I made this because i cannot find a good penpad for my budget and i need to make diagrams in my school notes. 
+# Plotter
 
+**A lightweight diagramming canvas for drawing on a second device and saving directly to your host.**
 
-## Walkthrough
+[![Latest release](https://img.shields.io/github/v/release/akashdeepmaity4/Plotter)](https://github.com/akashdeepmaity4/Plotter/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-1. Draw a diagram or a shape on the canvas shown on tablet
-1. Use Select to move and resize objects, or choose Draw, Rectangle, Ellipse, Line, Connector, or Text.
-1. Click **Save to Host** to save the rendered diagram and editable canvas data.
-1. Files are saved in the `noteimg` folder beside the program.
+</div>
 
-## Dependencies
+Plotter runs a local web app on a Windows host. Open it in the desktop window or connect a tablet or another device on the same local network to draw with touch; exported files are written to the host computer.
 
-1. Python 3.x
-1. Flask 
-1. Pillow
+## Features
 
-Fabric.js is included as a standalone local browser file in `static/`.
+- Freehand drawing, selection, and movable/resizable objects
+- Rectangles, ellipses, lines, arrow connectors, and text
+- Adjustable stroke color, opacity, and thickness; shape fill and eraser tools
+- Undo and redo, plus canvas themes
+- Image and SVG import
+- Export to editable JSON or to SVG, PNG, and WebP
+- Optional grid and canvas theme in exports
 
-## How to run
-1. Install dependencies
-```
-#to install all dependencies at once
-pip install -r requirements.txt
-```
-2. Run the main file on your laptop
+## Requirements
 
-```
-python backend.py
-```
+The Python dependencies are listed in [requirements.txt](requirements.txt). Fabric.js and iro.js are included as local browser assets; no separate Node.js setup is required.
 
-3. Open browser on your laptop and go to localhost server if you want to draw from your laptop. 
+## Quick start
 
-### OR
+Open a terminal in the project directory and run:
 
-3. Open browser on your tablet / second device and type your wifi-router's IPv4 IP address if you want to draw from your tablet / second device.
-
-1. Type the IP Address in your second device's browser followed by ':5000'. 
-
-example: 192.168.x.x:5000
-
-```bash
-ipconfig
+```powershell
+python -m pip install -r requirements.txt
+python launcher.py
 ```
 
-## OR 
+The launcher starts the local server and opens the Plotter desktop window. To draw from the host in a regular browser, open [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
-1. Download the .exe file and directly run it on your host device. 
+## Use a tablet or another device
 
-1. Go to localhost server if you want to use a second device.
+1. Start Plotter on the host using the quick-start steps above.
+2. On Windows, run `ipconfig` in a terminal and find the host's IPv4 address for the active network adapter.
+3. On the second device, open `http://<host-ip-address>:5000` in a browser (for example, `http://192.168.1.25:5000`).
+4. Draw on the canvas. Use **Save to Host** to export the drawing to the host computer.
 
-1. Draw on the executable's canvas if you want to draw from your host device. 
+Both devices must be on the same local network. If Windows Firewall prompts you, allow access only on networks you trust.
 
-1. Type the IP Address in your second device's browser followed by ':5000'. 
+> **Network exposure:** The app listens on all host network interfaces so a second device can connect. Anyone able to reach the host on port 5000 may be able to access the app. Use it only on a trusted local network; do not expose the port to the public internet.
 
-example: 192.168.x.x:5000
+## Working with the canvas
 
-## DISCLAIMER
-> BOTH DEVICES MUST BE ON THE SAME WIFI NETWORK FOR THIS SCRIPT TO WORK
+- Use **Select** to select, move, or resize objects.
+- Choose **Draw**, **Rectangle**, **Ellipse**, **Line**, **Arrow**, or **Text** to add content.
+- Use the color and thickness controls to style marks. **Fill** applies the selected color to supported shapes.
+- Use the eraser to erase strokes or, with object erasing enabled, remove objects.
+- Choose a canvas theme, import an image or SVG, and use **Undo** or **Redo** as needed.
+- Select **Save to Host**, choose one or more formats, and choose whether the grid and theme should appear in the export.
+
+## Exported files
+
+By default, exports are saved in the `noteimg/` directory next to the project launcher. When using the packaged executable, they are saved next to the executable. Each save uses a `note_<timestamp>` filename stem.
+
+| Format | Contents |
+| --- | --- |
+| JSON | Editable canvas scene data |
+| SVG | Vector drawing |
+| PNG | Raster image |
+| WebP | Raster image |
+
+The selected formats are independent: choose one or more in the save dialog.
+
+## Download
+
+Download the latest packaged Windows release from [GitHub Releases](https://github.com/akashdeepmaity4/Plotter/releases/latest). Run the executable on the host, then connect a second device using the steps above if needed.
+
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `launcher.py` | Starts the local server and desktop webview |
+| `app/backend.py` | Flask routes and host-side export handling |
+| `templates/` | Web app HTML |
+| `static/` | Application JavaScript, styles, and bundled browser libraries |
+| `utilities/exporter.py` | Writes selected export formats |
+| `noteimg/` | Default export destination; created when the app starts |
+
+## License
+
+Plotter is distributed under the [MIT License](LICENSE).
